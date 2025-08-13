@@ -1,0 +1,61 @@
+{
+  "name": "RSS to Email",
+  "nodes": [
+    {
+      "parameters": {
+        "url": "https://example.com/feed",
+        "options": {}
+      },
+      "name": "RSS Feed",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "mode": "passThrough"
+      },
+      "name": "Filter New Items",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "fromEmail": "seuemail@gmail.com",
+        "toEmail": "destino@gmail.com",
+        "subject": "Novo post do RSS",
+        "text": "{{$json[\"title\"]}} - {{$json[\"link\"]}}"
+      },
+      "name": "Send Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 1,
+      "position": [650, 300]
+    }
+  ],
+  "connections": {
+    "RSS Feed": {
+      "main": [
+        [
+          {
+            "node": "Filter New Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter New Items": {
+      "main": [
+        [
+          {
+            "node": "Send Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
+
